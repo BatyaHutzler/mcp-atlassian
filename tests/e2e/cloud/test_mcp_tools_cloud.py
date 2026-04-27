@@ -37,7 +37,7 @@ def cloud_env(cloud_instance: CloudInstanceInfo) -> dict[str, str]:
         "CONFLUENCE_URL": cloud_instance.confluence_url,
         "CONFLUENCE_USERNAME": cloud_instance.username,
         "CONFLUENCE_API_TOKEN": cloud_instance.api_token,
-        "READ_ONLY_MODE": "false",
+        "READ_ONLY_MODE": "true",  # Write operations are permanently disabled
         "TOOLSETS": "all",
     }
 
@@ -92,6 +92,7 @@ class TestMCPJiraTools:
         assert len(data["issues"]) > 0
 
     @pytest.mark.anyio
+    @pytest.mark.skip(reason="Write operations are permanently disabled")
     async def test_jira_create_and_delete_issue(
         self,
         mcp_client: Client,
@@ -154,6 +155,7 @@ class TestMCPConfluenceTools:
         assert result.content and isinstance(result.content[0], TextContent)
 
     @pytest.mark.anyio
+    @pytest.mark.skip(reason="Write operations are permanently disabled")
     async def test_confluence_create_and_delete_page(
         self,
         mcp_client: Client,

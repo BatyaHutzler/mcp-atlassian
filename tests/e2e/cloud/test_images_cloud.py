@@ -40,7 +40,7 @@ def cloud_env(cloud_instance: CloudInstanceInfo) -> dict[str, str]:
         "CONFLUENCE_URL": cloud_instance.confluence_url,
         "CONFLUENCE_USERNAME": cloud_instance.username,
         "CONFLUENCE_API_TOKEN": cloud_instance.api_token,
-        "READ_ONLY_MODE": "false",
+        "READ_ONLY_MODE": "true",  # Write operations are permanently disabled
         "TOOLSETS": "all",
     }
 

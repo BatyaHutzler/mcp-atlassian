@@ -40,7 +40,7 @@ def dc_env(dc_instance: DCInstanceInfo) -> dict[str, str]:
         "CONFLUENCE_URL": dc_instance.confluence_url,
         "CONFLUENCE_USERNAME": dc_instance.admin_username,
         "CONFLUENCE_API_TOKEN": dc_instance.admin_password,
-        "READ_ONLY_MODE": "false",
+        "READ_ONLY_MODE": "true",  # Write operations are permanently disabled
         "TOOLSETS": "all",
     }
 
