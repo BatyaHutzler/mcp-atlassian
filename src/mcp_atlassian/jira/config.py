@@ -2,6 +2,8 @@
 
 import logging
 import os
+
+logger = logging.getLogger(__name__)
 from dataclasses import dataclass
 from typing import Literal
 
@@ -178,6 +180,24 @@ class JiraConfig:
         username = os.getenv("JIRA_USERNAME")
         api_token = os.getenv("JIRA_API_TOKEN")
         personal_token = os.getenv("JIRA_PERSONAL_TOKEN")
+
+        # If JIRA_PERSONAL_TOKEN is not set and this is a server/DC instance,
+        # try to resolve PAT from an encrypted file (opt-in via env vars).
+        if not personal_token and url and not is_atlassian_cloud_url(url):
+            if os.environ.get("JIRA_CREDENTIALS_FILE") or os.environ.get(
+                "JIRA_CREDENTIALS_DIR"
+            ):
+                try:
+                    from mcp_atlassian.utils.init_token_provider import (
+                        init_token_provider,
+                    )
+
+                    provider = init_token_provider(url)
+                    personal_token = provider.get_token()
+                except Exception as exc:
+                    logger.warning(
+                        "Failed to load PAT from encrypted file: %s", exc
+                    )
 
         # Check for OAuth configuration (pass service info for DC detection)
         oauth_config = get_oauth_config_from_env(service_url=url, service_type="jira")

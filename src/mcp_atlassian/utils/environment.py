@@ -79,6 +79,13 @@ def _check_service_auth(
                 service_name,
             )
             return True
+        # Encrypted credentials file / dir (opt-in flow)
+        if os.getenv("JIRA_CREDENTIALS_FILE") or os.getenv("JIRA_CREDENTIALS_DIR"):
+            logger.info(
+                "Using %s Server/Data Center authentication (encrypted token file)",
+                service_name,
+            )
+            return True
 
     return False
 

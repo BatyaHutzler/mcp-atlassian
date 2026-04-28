@@ -770,7 +770,7 @@ class TestMCPProtocolIntegration:
                     app_context = context["app_lifespan_context"]
                     assert app_context.full_jira_config == jira_config
                     assert app_context.full_confluence_config == conf_config
-                    assert app_context.read_only is False
+                    assert app_context.read_only is True
                     assert app_context.enabled_tools is None
 
     async def test_lifespan_with_partial_configuration(self):

@@ -125,4 +125,11 @@ def fetch_and_encode_attachment(
     if mime_type is None:
         mime_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
 
+    # Normalize platform-specific aliases to canonical MIME types
+    _MIME_ALIASES: dict[str, str] = {
+        "application/x-zip-compressed": "application/zip",
+        "application/x-zip": "application/zip",
+    }
+    mime_type = _MIME_ALIASES.get(mime_type, mime_type)
+
     return encoded, mime_type, actual_size

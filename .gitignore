@@ -80,3 +80,7 @@ playground/
 
 # Dev docs (local task documents)
 dev/
+
+# Encrypted PAT files
+*.enc
+.mcp-jira/
